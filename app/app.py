@@ -15,6 +15,8 @@ from prometheus_client import (
     generate_latest,
 )
 
+from app.telemetry import configure_telemetry
+
 APP_VERSION = "1.0.0"
 
 DB_PATH = os.getenv(
@@ -112,6 +114,7 @@ def error_response(code, message, status):
 def create_app():
     app = Flask(__name__)
     init_db()
+    configure_telemetry(app)
 
     @app.before_request
     def start_timer():
